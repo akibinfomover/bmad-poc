@@ -1,0 +1,91 @@
+# generated: 2026-03-12
+# project: stone
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog -> in-progress: Automatically when first story is created (via create-story)
+#   - in-progress -> done: Manually when all stories reach done status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to in-progress automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is done to incorporate learnings
+# - Dev moves story to review, then runs code-review
+
+generated: 2026-03-12
+project: stone
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+   epic-1: in-progress
+   1-1-initialize-project-from-approved-starter-template: done
+   1-2-buyer-registration-with-verified-contact: done
+   1-3-buyer-sign-in-and-sign-out: done
+   1-4-buyer-account-recovery: done
+   1-5-buyer-profile-and-default-shipping-management: done
+   epic-1-retrospective: optional
+
+   epic-2: backlog
+   2-1-seo-ready-category-and-product-detail-pages: backlog
+   2-2-catalog-search-filter-and-sort: backlog
+   2-3-trust-metadata-and-verification-visibility: backlog
+   2-4-transparent-pricing-and-trust-guidance-content: backlog
+   epic-2-retrospective: optional
+
+   epic-3: backlog
+   3-1-cart-management-from-listing-and-detail-pages: backlog
+   3-2-checkout-with-address-and-payment-method-selection: backlog
+   3-3-razorpay-payment-integration-and-order-confirmation: backlog
+   3-4-buyer-order-history-and-order-details: backlog
+   epic-3-retrospective: optional
+
+   epic-4: backlog
+   4-1-shipment-tracking-synchronization: backlog
+   4-2-support-request-creation-for-mismatch-or-authenticity-concerns: backlog
+   4-3-return-replacement-or-refund-request-flow: backlog
+   4-4-verified-post-purchase-ratings-and-reviews: backlog
+   epic-4-retrospective: optional
+
+   epic-5: backlog
+   5-1-seller-account-registration-and-role-provisioning: backlog
+   5-2-seller-verification-submission-workflow: backlog
+   5-3-structured-listing-creation-with-image-uploads: backlog
+   5-4-inventory-management-and-seller-order-workspace: backlog
+   5-5-seller-order-notifications: backlog
+   epic-5-retrospective: optional
+
+   epic-6: backlog
+   6-1-listing-moderation-queue-and-completeness-review: backlog
+   6-2-approve-reject-or-return-listing-decision-workflow: backlog
+   6-3-trust-kpi-monitoring-and-policy-enforcement: backlog
+   6-4-support-case-management-and-resolution-execution: backlog
+   6-5-case-outcome-communication-and-audit-trail: backlog
+   epic-6-retrospective: optional
+
+   epic-7: backlog
+   7-1-shareable-trust-rich-product-links: backlog
+   7-2-referral-attribution-for-sessions-and-orders: backlog
+   epic-7-retrospective: optional

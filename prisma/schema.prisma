@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String                 @id @default(cuid())
+  email         String?                @unique
+  phone         String?                @unique
+  firstName     String?                @map("first_name")
+  lastName      String?                @map("last_name")
+  defaultShippingName       String?    @map("default_shipping_name")
+  defaultShippingPhone      String?    @map("default_shipping_phone")
+  defaultShippingLine1      String?    @map("default_shipping_line1")
+  defaultShippingLine2      String?    @map("default_shipping_line2")
+  defaultShippingCity       String?    @map("default_shipping_city")
+  defaultShippingState      String?    @map("default_shipping_state")
+  defaultShippingPostalCode String?    @map("default_shipping_postal_code")
+  defaultShippingCountry    String?    @map("default_shipping_country")
+  passwordHash  String                 @map("password_hash")
+  role          String                 @default("buyer")
+  isVerified    Boolean                @default(false) @map("is_verified")
+  sessionVersion Int                   @default(0) @map("session_version")
+  createdAt     DateTime               @default(now()) @map("created_at")
+  updatedAt     DateTime               @updatedAt @map("updated_at")
+  artifacts     VerificationArtifact[]
+
+  @@map("users")
+}
+
+model VerificationArtifact {
+  id            String    @id @default(cuid())
+  userId        String    @map("user_id")
+  channel       String
+  type          String    @default("verification")
+  codeHash      String    @map("code_hash")
+  expiresAt     DateTime  @map("expires_at")
+  usedAt        DateTime? @map("used_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "verification_artifacts_user_id_idx")
+  @@index([userId, type], map: "verification_artifacts_user_id_type_idx")
+  @@map("verification_artifacts")
+}
+
+model AuditEvent {
+  id         String   @id @default(cuid())
+  eventName  String   @map("event_name")
+  actorType  String   @map("actor_type")
+  actorId    String?  @map("actor_id")
+  entityId   String   @map("entity_id")
+  metadata   Json?
+  occurredAt DateTime @map("occurred_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([eventName], map: "audit_events_event_name_idx")
+  @@index([entityId], map: "audit_events_entity_id_idx")
+  @@map("audit_events")
+}
