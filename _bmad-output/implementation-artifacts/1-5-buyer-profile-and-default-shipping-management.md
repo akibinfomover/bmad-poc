@@ -1,6 +1,6 @@
 # Story 1.5: Buyer Profile and Default Shipping Management
 
-Status: in-progress
+Status: done
 
 <!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
 
@@ -21,29 +21,29 @@ so that checkout is faster and accurate.
 ## Tasks / Subtasks
 
 - [x] Extend persistence model for buyer profile and default shipping data (AC: 1,2,4)
-  - [x] Update `prisma/schema.prisma` with buyer profile and default shipping fields (or dedicated shipping model linked to `User`), preserving current naming conventions and mappings.
-  - [x] Create Prisma migration for new profile/shipping persistence fields.
-  - [x] Ensure test-mode auth memory store in `src/lib/auth/store.js` can persist and read new profile/shipping attributes.
+   - [x] Update `prisma/schema.prisma` with buyer profile and default shipping fields (or dedicated shipping model linked to `User`), preserving current naming conventions and mappings.
+   - [x] Create Prisma migration for new profile/shipping persistence fields.
+   - [x] Ensure test-mode auth memory store in `src/lib/auth/store.js` can persist and read new profile/shipping attributes.
 - [x] Implement profile and shipping update service logic (AC: 1,2,3,5)
-  - [x] Add service methods in `src/features/auth/service.js` (or `src/features/account/*` if introduced) to validate authorized buyer identity and upsert profile/shipping values.
-  - [x] Reuse existing guard patterns and role checks from Story 1.3/1.4 (`buyer`-only access).
-  - [x] Return standardized service result shapes for envelope mapping in HTTP handlers.
+   - [x] Add service methods in `src/features/auth/service.js` (or `src/features/account/*` if introduced) to validate authorized buyer identity and upsert profile/shipping values.
+   - [x] Reuse existing guard patterns and role checks from Story 1.3/1.4 (`buyer`-only access).
+   - [x] Return standardized service result shapes for envelope mapping in HTTP handlers.
 - [x] Implement account settings API endpoints (AC: 1,2,3,5)
-  - [x] Add protected route handlers under `src/app/api/account/profile/route.js` for `GET`/`PATCH` (or equivalent).
-  - [x] Add validation schemas in `src/lib/validations/auth.js` or dedicated account validation module for profile/shipping payloads.
-  - [x] Ensure error mapping uses existing envelope conventions in `src/lib/errors/envelope.js`.
+   - [x] Add protected route handlers under `src/app/api/account/profile/route.js` for `GET`/`PATCH` (or equivalent).
+   - [x] Add validation schemas in `src/lib/validations/auth.js` or dedicated account validation module for profile/shipping payloads.
+   - [x] Ensure error mapping uses existing envelope conventions in `src/lib/errors/envelope.js`.
 - [x] Provide checkout-prefill retrieval contract (AC: 4)
-  - [x] Expose default shipping in account profile `GET` response and/or dedicated `GET /api/account/default-shipping` endpoint.
-  - [x] Ensure response contract is stable and ready for later checkout integration story.
+   - [x] Expose default shipping in account profile `GET` response and/or dedicated `GET /api/account/default-shipping` endpoint.
+   - [x] Ensure response contract is stable and ready for later checkout integration story.
 - [x] Implement account settings UI for buyer profile/shipping management (AC: 1,2,3,5)
-  - [x] Create/update `src/app/account/page.tsx` (or equivalent account route) to load existing profile/shipping and submit updates.
-  - [x] Implement accessible form labels, field-level validation feedback, and error/retry states.
-  - [x] Ensure page remains protected by existing middleware and account-protected API checks.
+   - [x] Create/update `src/app/account/page.tsx` (or equivalent account route) to load existing profile/shipping and submit updates.
+   - [x] Implement accessible form labels, field-level validation feedback, and error/retry states.
+   - [x] Ensure page remains protected by existing middleware and account-protected API checks.
 - [x] Add regression-safe tests and quality gates (AC: 1,2,3,4,5)
-  - [x] Add integration tests for authenticated update/read profile+shipping flows.
-  - [x] Add negative tests for invalid payloads and unauthorized access.
-  - [x] Add test coverage verifying default shipping retrieval for checkout-prefill use.
-  - [x] Run `npm run test`, `npm run lint`, and `npm run typecheck`.
+   - [x] Add integration tests for authenticated update/read profile+shipping flows.
+   - [x] Add negative tests for invalid payloads and unauthorized access.
+   - [x] Add test coverage verifying default shipping retrieval for checkout-prefill use.
+   - [x] Run `npm run test`, `npm run lint`, and `npm run typecheck`.
 
 ### Review Follow-ups (AI)
 
@@ -63,29 +63,29 @@ so that checkout is faster and accurate.
 ### Technical Requirements
 
 - Maintain existing stack/patterns:
-  - Next.js App Router route handlers
-  - Auth.js session tokens with current buyer guard logic
-  - Prisma/PostgreSQL persistence with migrations
-  - Standardized response envelopes
+   - Next.js App Router route handlers
+   - Auth.js session tokens with current buyer guard logic
+   - Prisma/PostgreSQL persistence with migrations
+   - Standardized response envelopes
 - FR/NFR alignment:
-  - FR4 profile/default shipping management
-  - NFR6 RBAC role separation
-  - NFR9 least-privilege access to personal data
-  - NFR16 accessible labels/validation feedback for forms
+   - FR4 profile/default shipping management
+   - NFR6 RBAC role separation
+   - NFR9 least-privilege access to personal data
+   - NFR16 accessible labels/validation feedback for forms
 - Keep profile/shipping writes idempotent and validation-driven.
 
 ### Architecture Compliance
 
 - Follow current project boundaries:
-  - API routes in `src/app/api/**/route.js`
-  - Domain/service logic in `src/features/*`
-  - Shared utilities in `src/lib/*`
+   - API routes in `src/app/api/**/route.js`
+   - Domain/service logic in `src/features/*`
+   - Shared utilities in `src/lib/*`
 - Preserve response envelope consistency:
-  - Success: `{ data: ... }`
-  - Error: `{ error: { code, message, details? } }`
+   - Success: `{ data: ... }`
+   - Error: `{ error: { code, message, details? } }`
 - Reuse existing protected account patterns:
-  - `src/app/api/account/protected/route.js`
-  - `src/middleware.ts` guarded account routes
+   - `src/app/api/account/protected/route.js`
+   - `src/middleware.ts` guarded account routes
 
 ### Library and Framework Requirements
 
@@ -111,18 +111,18 @@ Expected touched areas (indicative):
 Minimum test matrix:
 
 - Positive path:
-  - authenticated buyer reads existing profile/default shipping
-  - authenticated buyer updates profile fields successfully
-  - authenticated buyer updates default shipping successfully
-  - updated default shipping is retrievable for checkout prefill
+   - authenticated buyer reads existing profile/default shipping
+   - authenticated buyer updates profile fields successfully
+   - authenticated buyer updates default shipping successfully
+   - updated default shipping is retrievable for checkout prefill
 - Negative/security path:
-  - unauthenticated access rejected
-  - non-buyer role access rejected
-  - invalid payload rejected with envelope error codes
-  - partial invalid updates do not persist unintended data
+   - unauthenticated access rejected
+   - non-buyer role access rejected
+   - invalid payload rejected with envelope error codes
+   - partial invalid updates do not persist unintended data
 - Regression checks:
-  - existing auth/register/recovery tests continue passing
-  - lint + typecheck remain clean
+   - existing auth/register/recovery tests continue passing
+   - lint + typecheck remain clean
 
 ### Previous Story Intelligence
 
@@ -175,8 +175,8 @@ GPT-5 Codex
 
 ### File List
 
-- _bmad-output/implementation-artifacts/1-5-buyer-profile-and-default-shipping-management.md
-- _bmad-output/implementation-artifacts/sprint-status.yaml
+- \_bmad-output/implementation-artifacts/1-5-buyer-profile-and-default-shipping-management.md
+- \_bmad-output/implementation-artifacts/sprint-status.yaml
 - prisma/migrations/20260312221500_story_1_5_profile_shipping/migration.sql
 - prisma/schema.prisma
 - src/app/account/page.tsx
@@ -214,14 +214,14 @@ Core feature is in place, but there are correctness and maintainability gaps bef
 ### Findings
 
 - [ ] [Medium] Profile update service maps all Prisma update errors to `UNAUTHORIZED`/401.
-  Evidence: broad `catch { ...UNAUTHORIZED... }` around `prisma.user.update` in `updateBuyerProfileById` (`src/features/account/service.js:117-127`).
-  Impact: transient DB/runtime failures are misreported as auth failures, making debugging and incident response harder.
+      Evidence: broad `catch { ...UNAUTHORIZED... }` around `prisma.user.update` in `updateBuyerProfileById` (`src/features/account/service.js:117-127`).
+      Impact: transient DB/runtime failures are misreported as auth failures, making debugging and incident response harder.
 - [ ] [Medium] PATCH validator enforces full objects instead of field-level partial updates.
-  Evidence: providing `profile` requires both `firstName` and `lastName`; providing `defaultShipping` requires every shipping field (`src/lib/validations/account.js:37-49`, `src/lib/validations/account.js:57-122`).
-  Impact: endpoint behaves like full replace, reducing API flexibility and causing avoidable 400s for targeted edits.
+      Evidence: providing `profile` requires both `firstName` and `lastName`; providing `defaultShipping` requires every shipping field (`src/lib/validations/account.js:37-49`, `src/lib/validations/account.js:57-122`).
+      Impact: endpoint behaves like full replace, reducing API flexibility and causing avoidable 400s for targeted edits.
 - [ ] [Medium] Test coverage does not verify route/middleware integration for the new account profile endpoint.
-  Evidence: new tests call `handleGetBuyerProfile`/`handlePatchBuyerProfile` directly (`tests/integration/account-profile.test.mjs:4`) instead of exercising `/api/account/profile` with middleware.
-  Impact: regressions in route wiring, cookie extraction, or middleware account-guard behavior can pass tests unnoticed.
+      Evidence: new tests call `handleGetBuyerProfile`/`handlePatchBuyerProfile` directly (`tests/integration/account-profile.test.mjs:4`) instead of exercising `/api/account/profile` with middleware.
+      Impact: regressions in route wiring, cookie extraction, or middleware account-guard behavior can pass tests unnoticed.
 
 ### Acceptance Criteria Coverage
 

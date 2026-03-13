@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 const EMPTY_FORM = {
    firstName: "",
@@ -124,15 +125,18 @@ export default function AccountPage() {
             <div className="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
                <p className="text-yellow-800">{error || "Please sign in to view and update your account settings."}</p>
                <div className="mt-4 space-x-4">
-                  <a href="/api/auth/sign-in" className="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                  <Link
+                     href="/api/auth/sign-in"
+                     className="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                  >
                      Sign In
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                      href="/api/auth/register"
                      className="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
                   >
                      Register
-                  </a>
+                  </Link>
                </div>
             </div>
          )}

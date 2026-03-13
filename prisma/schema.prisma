@@ -28,6 +28,8 @@ model User {
   createdAt     DateTime               @default(now()) @map("created_at")
   updatedAt     DateTime               @updatedAt @map("updated_at")
   artifacts     VerificationArtifact[]
+  products      Product[]              // Seller's products
+  reviews       ProductReview[]        // Buyer's reviews
 
   @@map("users")
 }
@@ -62,4 +64,97 @@ model AuditEvent {
   @@index([eventName], map: "audit_events_event_name_idx")
   @@index([entityId], map: "audit_events_entity_id_idx")
   @@map("audit_events")
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  image       String?
+  parentId    String?  @map("parent_id")
+  order       Int      @default(0)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  parent      Category? @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Category[] @relation("CategoryHierarchy")
+  products    Product[]
+
+  @@index([slug], map: "categories_slug_idx")
+  @@index([parentId], map: "categories_parent_id_idx")
+  @@index([isActive], map: "categories_is_active_idx")
+  @@map("categories")
+}
+
+model Product {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  description     String?
+  shortDescription String? @map("short_description")
+  price           Float
+  currency        String   @default("INR")
+  sku             String?  @unique
+  stockQuantity   Int      @default(0) @map("stock_quantity")
+  weight          Float?
+  dimensions      Json?    // { length: number, width: number, height: number }
+  material        String?
+  origin          String?
+  certification   String?
+  isFeatured      Boolean  @default(false) @map("is_featured")
+  isActive        Boolean  @default(true) @map("is_active")
+  categoryId      String   @map("category_id")
+  sellerId        String   @map("seller_id")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  category        Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  seller          User     @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  images          ProductImage[]
+  reviews         ProductReview[]
+
+  @@index([slug], map: "products_slug_idx")
+  @@index([categoryId], map: "products_category_id_idx")
+  @@index([sellerId], map: "products_seller_id_idx")
+  @@index([isActive], map: "products_is_active_idx")
+  @@index([isFeatured], map: "products_is_featured_idx")
+  @@index([createdAt], map: "products_created_at_idx")
+  @@map("products")
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String   @map("product_id")
+  url       String
+  altText   String?
+  order     Int      @default(0)
+  isPrimary Boolean  @default(false) @map("is_primary")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId], map: "product_images_product_id_idx")
+  @@index([isPrimary], map: "product_images_is_primary_idx")
+  @@map("product_images")
+}
+
+model ProductReview {
+  id        String   @id @default(cuid())
+  productId String   @map("product_id")
+  buyerId   String   @map("buyer_id")
+  rating    Int      @default(0)
+  comment   String?
+  isVerified Boolean @default(false) @map("is_verified")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  buyer     User     @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+
+  @@index([productId], map: "product_reviews_product_id_idx")
+  @@index([buyerId], map: "product_reviews_buyer_id_idx")
+  @@index([isVerified], map: "product_reviews_is_verified_idx")
+  @@map("product_reviews")
 }

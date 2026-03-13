@@ -46,10 +46,10 @@ development_status:
    1-3-buyer-sign-in-and-sign-out: done
    1-4-buyer-account-recovery: done
    1-5-buyer-profile-and-default-shipping-management: done
-   epic-1-retrospective: optional
+   epic-1-retrospective: done
 
-   epic-2: backlog
-   2-1-seo-ready-category-and-product-detail-pages: backlog
+   epic-2: in-progress
+   2-1-seo-ready-category-and-product-detail-pages: done
    2-2-catalog-search-filter-and-sort: backlog
    2-3-trust-metadata-and-verification-visibility: backlog
    2-4-transparent-pricing-and-trust-guidance-content: backlog
